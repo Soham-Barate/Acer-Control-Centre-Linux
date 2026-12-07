@@ -62,7 +62,7 @@ jobs:
           mkdir -p "$WORK"
           cp -a packaging/arch/. "$WORK/"
           VER="$(sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)"
-          git archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-${VER}/" HEAD \
+          git -c safe.directory="$GITHUB_WORKSPACE" archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-${VER}/" HEAD \
             > "$WORK/acer-control-centre-${VER}.tar.gz"
           chown -R builder:builder "$WORK"
           su - builder -c "cd '$WORK' && makepkg --printsrcinfo | diff -u .SRCINFO -"

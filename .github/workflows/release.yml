@@ -36,7 +36,7 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           VER="${TAG#v}"
           mkdir -p dist
-          git archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-${VER}/" HEAD \
+          git -c safe.directory="$GITHUB_WORKSPACE" archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-${VER}/" HEAD \
             > "dist/acer-control-centre-${VER}-source.tar.gz"
 
           useradd -m builder

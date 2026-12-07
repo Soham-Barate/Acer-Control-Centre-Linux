@@ -2,6 +2,11 @@
 
 All notable changes to **Acer Control Centre Linux** are documented in this file.
 
+## [1.0.3] - 2026-12-07
+
+### Fixed
+- Pass `safe.directory` to `git archive` inside GitHub Actions `archlinux:base-devel` CI and release containers.
+
 ## [1.0.2] - 2026-12-07
 
 ### Fixed
