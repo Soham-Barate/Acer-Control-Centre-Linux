@@ -10,7 +10,7 @@ url="https://github.com/Soham-Barate/Acer-Control-Centre-Linux"
 license=('GPL-2.0-or-later')
 makedepends=('qt6-base' 'qt6-svg' 'gcc' 'make')
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('74902fc2a43f843b45a106eb18534d7cd1787471915dee070d6023c0bada3637')
 
 build() {
     cd "${srcdir}/${_reponame}-${pkgver}"
