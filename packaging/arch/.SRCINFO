@@ -10,7 +10,7 @@ pkgbase = acer-control-centre
 	makedepends = gcc
 	makedepends = make
 	source = acer-control-centre-1.0.3.tar.gz::https://github.com/Soham-Barate/Acer-Control-Centre-Linux/archive/refs/tags/v1.0.3.tar.gz
-	sha256sums = SKIP
+	sha256sums = c5fed110bc9aa2f96dfb1e4a75651722897eb9e3eaea79b1f15eba0b70cc7cee
 
 pkgname = acer-control-centre
 	pkgdesc = Native Qt6 hardware control center for Acer ALG laptops
