@@ -1,4 +1,5 @@
 #include "FanController.h"
+#include "core/HardwareCapabilities.h"
 
 #include <QDir>
 #include <QFile>
@@ -234,8 +235,7 @@ FanMetrics FanController::readStatus(const SystemPaths &paths) {
             fan.modeLabel = QStringLiteral("Auto (BIOS EC)");
         }
 
-        const QFileInfo pwm1Info(d.filePath(QStringLiteral("pwm1")));
-        fan.manualControlSupported = pwm1Info.exists() && pwm1Info.isWritable();
+        fan.manualControlSupported = HardwareCapabilities::isEffectivelyWritable(d.filePath(QStringLiteral("pwm1")));
 
         const QString rawDbg = readTrimmed(d.filePath(QStringLiteral("raw_debug")));
         if (!rawDbg.isEmpty()) {

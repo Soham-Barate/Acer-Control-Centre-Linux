@@ -1,5 +1,6 @@
 #include "RgbController.h"
 #include "core/AppLogger.h"
+#include "core/HardwareCapabilities.h"
 
 #include <QDir>
 #include <QFile>
@@ -301,7 +302,7 @@ RgbStatus RgbController::status() const {
 
     if (st.algRgbPresent) {
         st.algRgbReadable = devInfo.isReadable();
-        st.algRgbWritable = devInfo.isWritable();
+        st.algRgbWritable = HardwareCapabilities::isEffectivelyWritable(devPath);
         st.backendName = QStringLiteral("alg-rgb (/dev/alg_rgb · CLV0001 _DSM 0x67)");
 
         const QString sysStatePath = m_paths.sysRoot + QStringLiteral("/class/misc/alg_rgb/state");
@@ -357,7 +358,7 @@ RgbStatus RgbController::status() const {
                 st.sysfsBacklightPath = ledPath;
                 st.brightness = std::clamp(cur, 0, maxB);
                 st.maxBrightness = maxB;
-                st.available = QFileInfo(ledPath + QStringLiteral("/brightness")).isWritable();
+                st.available = HardwareCapabilities::isEffectivelyWritable(ledPath + QStringLiteral("/brightness"));
                 st.backendName = QStringLiteral("Linux sysfs (%1)").arg(entry);
                 st.statusMessage = st.available
                     ? QStringLiteral("Sysfs keyboard backlight active (0-%1)").arg(maxB)
@@ -402,7 +403,7 @@ bool RgbController::writeAlgCommandLocked(const QString &command, QString *error
         }
         return false;
     }
-    if (!devInfo.isWritable()) {
+    if (!HardwareCapabilities::isEffectivelyWritable(devPath)) {
         if (errorOut) {
             *errorOut = QStringLiteral("/dev/alg_rgb is not writable by current user.");
         }

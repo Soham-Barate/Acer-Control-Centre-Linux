@@ -49,6 +49,16 @@ QString findBatteryDir(const SystemPaths &paths, QString &nameOut) {
 
 } // namespace
 
+bool HardwareCapabilities::isEffectivelyWritable(const QString &path) {
+    const QFileInfo fi(path);
+    if (!fi.exists() || !fi.isWritable()) {
+        return false;
+    }
+    return (fi.permissions()
+            & (QFileDevice::WriteOwner | QFileDevice::WriteGroup | QFileDevice::WriteOther))
+           != 0;
+}
+
 HardwareCapabilities HardwareCapabilities::probe(const SystemPaths &paths) {
     HardwareCapabilities caps;
     caps.sysVendor = readTrimmed(paths.dmiPath() + QStringLiteral("/sys_vendor"));
@@ -190,7 +200,7 @@ HardwareCapabilities HardwareCapabilities::probe(const SystemPaths &paths) {
             }
             if (f.startsWith(QStringLiteral("pwm")) && !f.endsWith(QStringLiteral("_enable"))) {
                 caps.fanPwmControlPresent = true;
-                if (chipName == QStringLiteral("alg_fan") && QFileInfo(d.filePath(f)).isWritable()) {
+                if (chipName == QStringLiteral("alg_fan") && isEffectivelyWritable(d.filePath(f))) {
                     algFanWritable = true;
                 }
             }
@@ -231,8 +241,8 @@ HardwareCapabilities HardwareCapabilities::probe(const SystemPaths &paths) {
             || QFileInfo::exists(batDir + QStringLiteral("/charge_control_start_threshold"))
             || QFileInfo::exists(batDir + QStringLiteral("/conservation_mode"));
         if (caps.batteryChargeLimitSupported) {
-            caps.batteryFlexiWritable = QFileInfo(batDir + QStringLiteral("/charge_control_end_threshold")).isWritable()
-                                     || QFileInfo(batDir + QStringLiteral("/conservation_mode")).isWritable();
+            caps.batteryFlexiWritable = isEffectivelyWritable(batDir + QStringLiteral("/charge_control_end_threshold"))
+                                     || isEffectivelyWritable(batDir + QStringLiteral("/conservation_mode"));
         }
     }
     for (const QString &hm : hwmons) {
@@ -245,7 +255,7 @@ HardwareCapabilities HardwareCapabilities::probe(const SystemPaths &paths) {
         if (flexiState.contains(QStringLiteral("supported=1"))) {
             caps.batteryChargeLimitSupported = true;
             caps.batteryFlexiWritable = flexiState.contains(QStringLiteral("writable=1"))
-                                     && QFileInfo(flexiCfg).isWritable();
+                                     && isEffectivelyWritable(flexiCfg);
         }
         break;
     }

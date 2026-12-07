@@ -1,4 +1,5 @@
 #include "BatteryController.h"
+#include "core/HardwareCapabilities.h"
 
 #include <QDir>
 #include <QFile>
@@ -176,7 +177,7 @@ void BatteryController::populateFlexiStatus(const SystemPaths &paths, BatteryMet
             batOut.chargeStartPercent = std::clamp(startPct, 0, 100);
             batOut.chargeStopPercent = std::clamp(stopPct, 0, 100);
             batOut.flexiBackend = QStringLiteral("alg-fan WMI (0x76/0x77)");
-            batOut.flexiWritable = modWritable && QFileInfo(cfgPath).isWritable();
+            batOut.flexiWritable = modWritable && HardwareCapabilities::isEffectivelyWritable(cfgPath);
             batOut.chargeLimitReason = batOut.flexiWritable
                 ? QStringLiteral("Active via alg-fan WMI FlexiCharger (SCMD 0x76 / GCMD 0x77).")
                 : QStringLiteral("Detected via alg-fan WMI, but %1 is read-only for current user (check alg-rgb group / modprobe param).")
@@ -202,7 +203,8 @@ void BatteryController::populateFlexiStatus(const SystemPaths &paths, BatteryMet
             batOut.chargeStopPercent = e;
             batOut.flexiEnabled = (e < 100);
         }
-        batOut.flexiWritable = QFileInfo(endPath).isWritable() || QFileInfo(consPath).isWritable();
+        batOut.flexiWritable = HardwareCapabilities::isEffectivelyWritable(endPath)
+                            || HardwareCapabilities::isEffectivelyWritable(consPath);
         batOut.chargeLimitReason = QStringLiteral("Standard Linux battery charge threshold exposed.");
         return;
     }

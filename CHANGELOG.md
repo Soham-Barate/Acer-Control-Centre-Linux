@@ -2,6 +2,11 @@
 
 All notable changes to **Acer Control Centre Linux** are documented in this file.
 
+## [1.0.2] - 2026-12-07
+
+### Fixed
+- Enforce write permission-bit checks in `HardwareCapabilities::isEffectivelyWritable()` so read-only (`0444`) sysfs nodes remain accurately detected even when running as UID 0 (e.g., containers or `sudo --diagnose`).
+
 ## [1.0.1] - 2026-12-07
 
 ### Fixed

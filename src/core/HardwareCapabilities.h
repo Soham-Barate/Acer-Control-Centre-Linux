@@ -100,6 +100,7 @@ struct HardwareCapabilities {
     bool powerProfilesAvailable = false;
     bool lactAvailable = false;
 
+    static bool isEffectivelyWritable(const QString &path);
     static HardwareCapabilities probe(const SystemPaths &paths = SystemPaths{});
     QJsonObject toJson() const;
     QString toMarkdownReport() const;
