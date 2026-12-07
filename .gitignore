@@ -1,0 +1,39 @@
+# Build artifacts
+build/
+*.o
+*.moc
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+/Makefile
+src/**/Makefile
+tests/Makefile
+.qmake.stash
+*.pro.user*
+*.autosave
+
+# Kernel / driver build outputs
+drivers/alg-rgb/cli/alg-rgb
+drivers/*/kernel/*.ko
+drivers/*/kernel/*.mod
+drivers/*/kernel/*.mod.c
+drivers/*/kernel/*.mod.o
+drivers/*/kernel/*.o
+drivers/*/kernel/modules.order
+drivers/*/kernel/Module.symvers
+drivers/*/kernel/.*.cmd
+drivers/*/kernel/.tmp_versions/
+
+# Arch packaging build outputs
+packaging/arch/src/
+packaging/arch/pkg/
+packaging/arch/*.tar.gz
+packaging/arch/*.tar.zst
+packaging/arch/*.pkg.tar.*
+
+# Local logs, dumps, and private references
+*.log
+*.dsl
+*.dat
+*.bin
+*.exe

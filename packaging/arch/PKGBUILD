@@ -1,0 +1,102 @@
+# Maintainer: Soham Barate <https://github.com/Soham-Barate>
+pkgbase=acer-control-centre
+pkgname=('acer-control-centre' 'acer-control-centre-dkms')
+_reponame=Acer-Control-Centre-Linux
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Native Qt6 hardware control center and DKMS drivers for Acer ALG laptops"
+arch=('x86_64')
+url="https://github.com/Soham-Barate/Acer-Control-Centre-Linux"
+license=('GPL-2.0-or-later')
+makedepends=('qt6-base' 'qt6-svg' 'gcc' 'make')
+source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/${_reponame}-${pkgver}"
+
+    mkdir -p build
+    pushd build >/dev/null
+    qmake6 "PREFIX=/usr" ../AcerControlCenter.pro
+    make -j"$(nproc)"
+    popd >/dev/null
+
+    make -C drivers/alg-rgb/cli clean all
+}
+
+check() {
+    cd "${srcdir}/${_reponame}-${pkgver}"
+    QT_QPA_PLATFORM=offscreen build/tests/acer-cc-tests -v1
+}
+
+package_acer-control-centre() {
+    pkgdesc="Native Qt6 hardware control center for Acer ALG laptops"
+    license=('GPL-2.0-or-later')
+    depends=('qt6-base' 'qt6-svg' 'hicolor-icon-theme' 'acer-control-centre-dkms')
+    optdepends=(
+        'nvidia-utils: NVIDIA discrete GPU telemetry and PRIME offload'
+        'switcheroo-control: Hybrid GPU application launching'
+        'power-profiles-daemon: Performance, Entertainment, and Quiet power profiles'
+        'libnotify: Desktop notification integration'
+    )
+
+    cd "${srcdir}/${_reponame}-${pkgver}"
+    make -C build/src/app INSTALL_ROOT="${pkgdir}" install
+    ln -sf acer-control-center "${pkgdir}/usr/bin/acer-control-centre"
+
+    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+    install -Dm644 docs/COMPATIBILITY_MATRIX.md "${pkgdir}/usr/share/doc/${pkgname}/COMPATIBILITY_MATRIX.md"
+    install -Dm644 docs/SAFETY.md "${pkgdir}/usr/share/doc/${pkgname}/SAFETY.md"
+    install -Dm644 docs/TROUBLESHOOTING.md "${pkgdir}/usr/share/doc/${pkgname}/TROUBLESHOOTING.md"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
+
+package_acer-control-centre-dkms() {
+    pkgdesc="DKMS kernel drivers (alg_rgb, alg_fan) and CLI for Acer ALG laptops"
+    license=('GPL-2.0-only')
+    depends=('dkms' 'systemd-libs')
+    optdepends=(
+        'linux-cachyos-headers: Kernel headers for CachyOS default kernel'
+        'linux-headers: Kernel headers for standard Arch Linux kernel'
+    )
+    install=acer-control-centre-dkms.install
+
+    cd "${srcdir}/${_reponame}-${pkgver}"
+
+    # CLI binary
+    make -C drivers/alg-rgb/cli PREFIX=/usr DESTDIR="${pkgdir}" install
+
+    # DKMS source tree: alg-rgb
+    install -d "${pkgdir}/usr/src/alg-rgb-${pkgver}"
+    cp -r --no-preserve=ownership drivers/alg-rgb/{kernel,include,dkms.conf,LICENSE,README.md} \
+        "${pkgdir}/usr/src/alg-rgb-${pkgver}/"
+
+    # DKMS source tree: alg-fan
+    install -d "${pkgdir}/usr/src/alg-fan-${pkgver}"
+    cp -r --no-preserve=ownership drivers/alg-fan/{kernel,include,dkms.conf,README.md} \
+        "${pkgdir}/usr/src/alg-fan-${pkgver}/"
+
+    # udev, modules-load, systemd, sysusers, tmpfiles (Arch standard /usr/lib paths)
+    install -Dm644 drivers/alg-rgb/udev/70-alg-rgb.rules \
+        "${pkgdir}/usr/lib/udev/rules.d/70-alg-rgb.rules"
+    install -Dm644 drivers/alg-fan/udev/90-alg-fan.rules \
+        "${pkgdir}/usr/lib/udev/rules.d/90-alg-fan.rules"
+
+    install -Dm644 drivers/alg-rgb/modules-load/alg_rgb.conf \
+        "${pkgdir}/usr/lib/modules-load.d/alg-rgb.conf"
+    install -Dm644 drivers/alg-fan/modules-load/alg-fan.conf \
+        "${pkgdir}/usr/lib/modules-load.d/alg-fan.conf"
+
+    install -Dm644 drivers/alg-rgb/systemd/alg-rgb-restore.service \
+        "${pkgdir}/usr/lib/systemd/system/alg-rgb-restore.service"
+    install -Dm755 drivers/alg-rgb/systemd/alg-rgb-sleep \
+        "${pkgdir}/usr/lib/systemd/system-sleep/alg-rgb"
+
+    install -Dm644 packaging/arch/acer-control-centre.sysusers \
+        "${pkgdir}/usr/lib/sysusers.d/acer-control-centre.conf"
+    install -Dm644 packaging/arch/acer-control-centre.tmpfiles \
+        "${pkgdir}/usr/lib/tmpfiles.d/acer-control-centre.conf"
+
+    install -Dm644 drivers/alg-rgb/LICENSE \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

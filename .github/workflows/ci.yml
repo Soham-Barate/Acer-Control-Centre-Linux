@@ -1,0 +1,69 @@
+name: Arch Linux CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  arch-build-and-package:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install Arch dependencies and kernel headers
+        run: |
+          pacman -Syu --noconfirm --needed \
+            git qt6-base qt6-svg dkms linux-headers bash-completion
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Qt6 application and run unit tests
+        run: |
+          mkdir -p build
+          pushd build >/dev/null
+          qmake6 PREFIX=/usr ../AcerControlCenter.pro
+          make -j"$(nproc)"
+          popd >/dev/null
+          QT_QPA_PLATFORM=offscreen build/tests/acer-cc-tests -v2
+
+      - name: Test --diagnose CLI flag
+        run: |
+          build/src/app/acer-control-center --version
+          build/src/app/acer-control-center --diagnose
+          build/src/app/acer-control-center --diagnose --json
+
+      - name: Build alg-rgb CLI with strict warnings
+        run: |
+          make -C drivers/alg-rgb/cli clean all
+          make -C drivers/alg-rgb/cli clean
+
+      - name: Compile DKMS kernel modules against Arch kernel headers
+        run: |
+          KDIR=$(echo /usr/lib/modules/*/build)
+          make -C drivers/alg-rgb/kernel KDIR="$KDIR"
+          make -C drivers/alg-rgb/kernel KDIR="$KDIR" clean
+          make -C drivers/alg-fan/kernel KDIR="$KDIR"
+          make -C drivers/alg-fan/kernel KDIR="$KDIR" clean
+
+      - name: Validate shell scripts syntax
+        run: |
+          bash -n scripts/install.sh scripts/uninstall.sh scripts/run-tests.sh scripts/diagnose.sh \
+            drivers/alg-rgb/install-alg-rgb.sh drivers/alg-rgb/uninstall-alg-rgb.sh \
+            drivers/alg-fan/install-alg-fan.sh drivers/alg-fan/uninstall-alg-fan.sh \
+            packaging/arch/PKGBUILD packaging/arch/acer-control-centre-dkms.install
+
+      - name: Validate .SRCINFO consistency and makepkg build
+        run: |
+          useradd -m builder
+          WORK=/tmp/pkgbuild-test
+          mkdir -p "$WORK"
+          cp -a packaging/arch/. "$WORK/"
+          git archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-1.0.0/" HEAD \
+            > "$WORK/acer-control-centre-1.0.0.tar.gz"
+          chown -R builder:builder "$WORK"
+          su - builder -c "cd '$WORK' && makepkg --printsrcinfo | diff -u .SRCINFO -"
+          su - builder -c "cd '$WORK' && makepkg -f --noconfirm --skipchecksums"
+          ls -lh "$WORK"/*.pkg.tar.*

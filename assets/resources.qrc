@@ -1,0 +1,31 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="app-icon.svg">acer-control-center.svg</file>
+        <file alias="cb_checked.svg">icons/cb_checked.svg</file>
+        <file alias="cb_unchecked.svg">icons/cb_unchecked.svg</file>
+        <file alias="nav_system.svg">icons/nav_system.svg</file>
+        <file alias="nav_led.svg">icons/nav_led.svg</file>
+        <file alias="nav_battery.svg">icons/nav_battery.svg</file>
+        <file alias="nav_cooling.svg">icons/nav_cooling.svg</file>
+        <file alias="nav_gpu.svg">icons/nav_gpu.svg</file>
+        <file alias="nav_power.svg">icons/nav_power.svg</file>
+        <file alias="nav_settings.svg">icons/nav_settings.svg</file>
+        <file alias="nav_diag.svg">icons/nav_diag.svg</file>
+        <file alias="ic_fan.svg">icons/ic_fan.svg</file>
+        <file alias="ic_gpu_switch.svg">icons/ic_gpu_switch.svg</file>
+        <file alias="ic_blue_light.svg">icons/ic_blue_light.svg</file>
+        <file alias="ic_brightness.svg">icons/ic_brightness.svg</file>
+        <file alias="ic_volume.svg">icons/ic_volume.svg</file>
+        <file alias="ic_charge_threshold.svg">icons/ic_charge_threshold.svg</file>
+        <file alias="ic_clock.svg">icons/ic_clock.svg</file>
+        <file alias="ic_temperature.svg">icons/ic_temperature.svg</file>
+        <file alias="fx_static.svg">icons/fx_static.svg</file>
+        <file alias="fx_flash.svg">icons/fx_flash.svg</file>
+        <file alias="fx_breath.svg">icons/fx_breath.svg</file>
+        <file alias="fx_cycle.svg">icons/fx_cycle.svg</file>
+        <file alias="fx_wave.svg">icons/fx_wave.svg</file>
+        <file alias="fx_tempo.svg">icons/fx_tempo.svg</file>
+        <file alias="fx_dance.svg">icons/fx_dance.svg</file>
+        <file alias="fx_random.svg">icons/fx_random.svg</file>
+    </qresource>
+</RCC>

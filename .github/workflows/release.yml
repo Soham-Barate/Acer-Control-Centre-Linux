@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install Arch dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            git qt6-base qt6-svg dkms linux-headers tar gzip
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run full test suite
+        run: |
+          mkdir -p build
+          pushd build >/dev/null
+          qmake6 PREFIX=/usr ../AcerControlCenter.pro
+          make -j"$(nproc)"
+          popd >/dev/null
+          QT_QPA_PLATFORM=offscreen build/tests/acer-cc-tests -v2
+
+      - name: Build Arch packages and release archive
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-${VER}/" HEAD \
+            > "dist/acer-control-centre-${VER}-source.tar.gz"
+
+          useradd -m builder
+          WORK=/tmp/pkgbuild-rel
+          mkdir -p "$WORK"
+          cp -a packaging/arch/. "$WORK/"
+          cp "dist/acer-control-centre-${VER}-source.tar.gz" "$WORK/acer-control-centre-${VER}.tar.gz"
+          sed -i "s/^pkgver=.*/pkgver=${VER}/" "$WORK/PKGBUILD"
+          chown -R builder:builder "$WORK"
+          su - builder -c "cd '$WORK' && makepkg -f --noconfirm --skipchecksums"
+          cp "$WORK"/*.pkg.tar.* dist/
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

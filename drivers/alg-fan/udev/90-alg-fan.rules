@@ -1,0 +1,3 @@
+# Allow local seat users in alg-rgb group to access bounded FlexiCharger attributes
+# and watchdog-guarded PWM controls ONLY when loaded with experimental_fan_write=1.
+SUBSYSTEM=="hwmon", KERNEL=="hwmon[0-9]*", ATTR{name}=="alg_fan", RUN+="/bin/sh -c 'chgrp -f alg-rgb /sys%p/pwm1 /sys%p/pwm2 /sys%p/pwm1_enable /sys%p/pwm2_enable /sys%p/flexicharger_config /sys%p/charge_control_enable /sys%p/charge_control_start_threshold /sys%p/charge_control_end_threshold 2>/dev/null || true'"

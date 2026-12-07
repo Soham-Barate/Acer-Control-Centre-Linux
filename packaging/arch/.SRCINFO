@@ -1,0 +1,34 @@
+pkgbase = acer-control-centre
+	pkgdesc = Native Qt6 hardware control center and DKMS drivers for Acer ALG laptops
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Soham-Barate/Acer-Control-Centre-Linux
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = qt6-base
+	makedepends = qt6-svg
+	makedepends = gcc
+	makedepends = make
+	source = acer-control-centre-1.0.0.tar.gz::https://github.com/Soham-Barate/Acer-Control-Centre-Linux/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = acer-control-centre
+	pkgdesc = Native Qt6 hardware control center for Acer ALG laptops
+	license = GPL-2.0-or-later
+	depends = qt6-base
+	depends = qt6-svg
+	depends = hicolor-icon-theme
+	depends = acer-control-centre-dkms
+	optdepends = nvidia-utils: NVIDIA discrete GPU telemetry and PRIME offload
+	optdepends = switcheroo-control: Hybrid GPU application launching
+	optdepends = power-profiles-daemon: Performance, Entertainment, and Quiet power profiles
+	optdepends = libnotify: Desktop notification integration
+
+pkgname = acer-control-centre-dkms
+	pkgdesc = DKMS kernel drivers (alg_rgb, alg_fan) and CLI for Acer ALG laptops
+	install = acer-control-centre-dkms.install
+	license = GPL-2.0-only
+	depends = dkms
+	depends = systemd-libs
+	optdepends = linux-cachyos-headers: Kernel headers for CachyOS default kernel
+	optdepends = linux-headers: Kernel headers for standard Arch Linux kernel

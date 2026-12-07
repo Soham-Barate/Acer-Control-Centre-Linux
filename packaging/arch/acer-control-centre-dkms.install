@@ -1,0 +1,25 @@
+post_install() {
+    echo ">>> Acer Control Centre DKMS drivers (alg_rgb, alg_fan) installed."
+    echo ">>> To enable boot-time RGB restore and load the modules now:"
+    echo ">>>   sudo systemctl enable --now alg-rgb-restore.service"
+    echo ">>>   sudo modprobe alg_rgb alg_fan"
+    echo ">>> Add your user to the 'alg-rgb' group for Fan/FlexiCharger sysfs access:"
+    echo ">>>   sudo usermod -aG alg-rgb \$USER"
+    echo ">>> Note: alg_fan loads in read-only fan telemetry mode by default for safety."
+}
+
+post_upgrade() {
+    echo ">>> Reloading udev rules and systemd daemon for alg_rgb / alg_fan..."
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    udevadm control --reload-rules >/dev/null 2>&1 || true
+}
+
+pre_remove() {
+    systemctl disable --now alg-rgb-restore.service >/dev/null 2>&1 || true
+    if [ -d /sys/module/alg_rgb ]; then
+        modprobe -r alg_rgb >/dev/null 2>&1 || true
+    fi
+    if [ -d /sys/module/alg_fan ]; then
+        modprobe -r alg_fan >/dev/null 2>&1 || true
+    fi
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C121B"/>
+      <stop offset="100%" stop-color="#05080D"/>
+    </linearGradient>
+    <linearGradient id="cyanTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29D8FF"/>
+      <stop offset="100%" stop-color="#00A8FF"/>
+    </linearGradient>
+    <linearGradient id="cyanTopInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7AE8FF"/>
+      <stop offset="100%" stop-color="#19C2FF"/>
+    </linearGradient>
+    <linearGradient id="blueBot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003E7E"/>
+      <stop offset="100%" stop-color="#0066B8"/>
+    </linearGradient>
+    <linearGradient id="blueBotInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#004C97"/>
+      <stop offset="100%" stop-color="#0088D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="url(#bgDark)" stroke="#1B2A3D" stroke-width="3"/>
+  <!-- Authentic Control Center Style 1 double-chevron / C logo -->
+  <!-- Top-left outer chevron -->
+  <polygon points="18,64 42,20 56,36 38,64" fill="url(#cyanTop)"/>
+  <!-- Bottom-left outer chevron -->
+  <polygon points="18,64 42,108 56,92 38,64" fill="url(#blueBot)"/>
+  <!-- Top-right upper bar -->
+  <polygon points="48,18 90,18 110,36 62,36" fill="url(#cyanTopInner)" opacity="0.92"/>
+  <!-- Bottom-right lower bar -->
+  <polygon points="48,110 90,110 110,92 62,92" fill="url(#blueBotInner)"/>
+  <!-- Inner top chevron -->
+  <polygon points="46,64 62,42 82,42 66,64" fill="url(#cyanTopInner)"/>
+  <!-- Inner bottom chevron -->
+  <polygon points="46,64 62,86 82,86 66,64" fill="url(#blueBotInner)"/>
+</svg>

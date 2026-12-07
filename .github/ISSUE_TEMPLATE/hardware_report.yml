@@ -1,0 +1,56 @@
+name: Hardware Compatibility Report
+description: Submit sanitized hardware identification and test results for your Acer ALG laptop
+title: "[Hardware] <Model Name> (BIOS <Version>)"
+labels: ["hardware-support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping expand Acer ALG laptop compatibility!
+        **Privacy notice:** Do NOT paste serial numbers, product UUIDs, MAC addresses, or personal file paths.
+        You can generate a safe report automatically by running `acer-control-center --diagnose` or clicking **Copy Sanitized Hardware Report** in the **Diagnostics** tab.
+
+  - type: input
+    id: model
+    attributes:
+      label: Acer Model (DMI product_name / board_name)
+      placeholder: "e.g. Acer ALG AL15G-53 / Aspire Lite AL15G-52"
+    validations:
+      required: true
+
+  - type: input
+    id: bios_ec
+    attributes:
+      label: BIOS and EC Versions
+      placeholder: "e.g. Insyde 1.07.01RAC7 / EC 7.3"
+    validations:
+      required: true
+
+  - type: input
+    id: os_kernel
+    attributes:
+      label: OS, Kernel, and Desktop Environment
+      placeholder: "e.g. CachyOS / 7.3.7-2-cachyos / KDE Plasma 6 Wayland"
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnose_output
+    attributes:
+      label: Output of `acer-control-center --diagnose`
+      description: Paste the sanitized Markdown output here (verify no personal paths or serials are included).
+      render: markdown
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: features_tested
+    attributes:
+      label: Which features work on your hardware?
+      options:
+        - label: CPU / Memory / Thermal telemetry
+        - label: GPU telemetry & PRIME offload
+        - label: Power profiles (Performance / Entertainment / Quiet)
+        - label: Keyboard RGB (/dev/alg_rgb)
+        - label: Fan RPM monitoring (alg_fan read-only)
+        - label: Battery telemetry / FlexiCharger charge thresholds

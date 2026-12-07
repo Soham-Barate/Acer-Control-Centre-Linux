@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# systemd-sleep hook: persist before suspend and re-apply after resume.
+
+case "$1" in
+    pre)
+        /usr/bin/alg-rgb save --system >/dev/null 2>&1 || true
+        ;;
+    post)
+        /usr/bin/alg-rgb restore --system >/dev/null 2>&1 || true
+        ;;
+esac
+
+exit 0

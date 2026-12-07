@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Acer Control Center
+GenericName=Laptop Hardware Control Center
+Comment=Native Linux Qt6 Hardware Control Center for Acer ALG Laptops
+Exec=acer-control-center
+Icon=acer-control-center
+Terminal=false
+Categories=Settings;HardwareSettings;Qt;KDE;
+StartupNotify=true
+Keywords=Acer;ALG;GPU;NVIDIA;Cooling;Battery;Power;Performance;RGB;

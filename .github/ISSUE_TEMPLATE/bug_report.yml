@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a crash, packaging issue, DKMS build error, or UI bug
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Output of `./scripts/diagnose.sh` or `acer-control-center --diagnose`
+      description: Do not include serial numbers, UUIDs, or personal paths.
+      render: text
+    validations:
+      required: true
