@@ -2,6 +2,12 @@
 
 All notable changes to **Acer Control Centre Linux** are documented in this file.
 
+## [1.0.1] - 2026-12-07
+
+### Fixed
+- Track `drivers/alg-rgb/kernel/alg_rgb.c` and `drivers/alg-rgb/kernel/Makefile` in Git by removing the legacy nested `drivers/alg-rgb/kernel/.gitignore`.
+- Dynamically read `pkgver` in GitHub Actions CI and sync DKMS `PACKAGE_VERSION` inside `packaging/arch/PKGBUILD`.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added

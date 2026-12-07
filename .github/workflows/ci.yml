@@ -61,8 +61,9 @@ jobs:
           WORK=/tmp/pkgbuild-test
           mkdir -p "$WORK"
           cp -a packaging/arch/. "$WORK/"
-          git archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-1.0.0/" HEAD \
-            > "$WORK/acer-control-centre-1.0.0.tar.gz"
+          VER="$(sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)"
+          git archive --format=tar.gz --prefix="Acer-Control-Centre-Linux-${VER}/" HEAD \
+            > "$WORK/acer-control-centre-${VER}.tar.gz"
           chown -R builder:builder "$WORK"
           su - builder -c "cd '$WORK' && makepkg --printsrcinfo | diff -u .SRCINFO -"
           su - builder -c "cd '$WORK' && makepkg -f --noconfirm --skipchecksums"

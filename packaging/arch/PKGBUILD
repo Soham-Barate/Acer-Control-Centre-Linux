@@ -2,7 +2,7 @@
 pkgbase=acer-control-centre
 pkgname=('acer-control-centre' 'acer-control-centre-dkms')
 _reponame=Acer-Control-Centre-Linux
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Native Qt6 hardware control center and DKMS drivers for Acer ALG laptops"
 arch=('x86_64')
@@ -75,6 +75,10 @@ package_acer-control-centre-dkms() {
     install -d "${pkgdir}/usr/src/alg-fan-${pkgver}"
     cp -r --no-preserve=ownership drivers/alg-fan/{kernel,include,dkms.conf,README.md} \
         "${pkgdir}/usr/src/alg-fan-${pkgver}/"
+
+    sed -i "s/^PACKAGE_VERSION=.*/PACKAGE_VERSION=\"${pkgver}\"/" \
+        "${pkgdir}/usr/src/alg-rgb-${pkgver}/dkms.conf" \
+        "${pkgdir}/usr/src/alg-fan-${pkgver}/dkms.conf"
 
     # udev, modules-load, systemd, sysusers, tmpfiles (Arch standard /usr/lib paths)
     install -Dm644 drivers/alg-rgb/udev/70-alg-rgb.rules \

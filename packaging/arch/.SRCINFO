@@ -1,6 +1,6 @@
 pkgbase = acer-control-centre
 	pkgdesc = Native Qt6 hardware control center and DKMS drivers for Acer ALG laptops
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/Soham-Barate/Acer-Control-Centre-Linux
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = acer-control-centre
 	makedepends = qt6-svg
 	makedepends = gcc
 	makedepends = make
-	source = acer-control-centre-1.0.0.tar.gz::https://github.com/Soham-Barate/Acer-Control-Centre-Linux/archive/refs/tags/v1.0.0.tar.gz
+	source = acer-control-centre-1.0.1.tar.gz::https://github.com/Soham-Barate/Acer-Control-Centre-Linux/archive/refs/tags/v1.0.1.tar.gz
 	sha256sums = SKIP
 
 pkgname = acer-control-centre
